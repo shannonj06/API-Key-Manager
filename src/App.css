@@ -1,0 +1,151 @@
+/* 80s backdrop: sunset, grid floor, scanlines and robots. Sits behind the page. */
+
+.retro-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.retro-sun {
+  position: absolute;
+  left: 50%;
+  bottom: 30vh;
+  width: min(320px, 60vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #ffe066 0%, #ff8c42 50%, #ff2e88 100%);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 16px, transparent 16px 22px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 16px, transparent 16px 22px);
+  box-shadow: 0 0 60px rgba(255, 46, 136, 0.6);
+}
+
+.retro-grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 32vh;
+  background-color: #12002a;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 46, 136, 0.8) 2px, transparent 2px),
+    linear-gradient(to right, rgba(255, 46, 136, 0.7) 2px, transparent 2px);
+  background-size: 100% 36px, 80px 100%;
+  transform: perspective(260px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  animation: grid-scroll 1.2s linear infinite;
+}
+
+@keyframes grid-scroll {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 36px, 0 0;
+  }
+}
+
+.retro-scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.25) 2px 3px
+  );
+}
+
+/* each robot gets its own size, tilt and bob speed */
+.robot {
+  position: absolute;
+  width: var(--size);
+  transform: rotate(var(--tilt));
+  animation: bob var(--dur) ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px rgba(95, 245, 255, 0.5));
+}
+
+.robot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0) rotate(var(--tilt));
+  }
+  to {
+    transform: translateY(-16px) rotate(var(--tilt));
+  }
+}
+
+.robot-box {
+  top: 8%;
+  left: 3%;
+  --size: 120px;
+  --tilt: -8deg;
+  --dur: 5s;
+}
+
+.robot-dome {
+  top: 12%;
+  right: 4%;
+  --size: 110px;
+  --tilt: 6deg;
+  --dur: 6s;
+}
+
+.robot-x {
+  top: 52%;
+  left: 2%;
+  --size: 96px;
+  --tilt: 4deg;
+  --dur: 7s;
+}
+
+.robot-tall {
+  bottom: 30%;
+  right: 3%;
+  --size: 130px;
+  --tilt: -4deg;
+  --dur: 5.5s;
+}
+
+.robot-cat {
+  bottom: 6%;
+  left: 30%;
+  --size: 72px;
+  --tilt: 10deg;
+  --dur: 4.5s;
+}
+
+.robot-tin {
+  top: 4%;
+  left: 42%;
+  --size: 84px;
+  --tilt: -12deg;
+  --dur: 6.5s;
+}
+
+@media (max-width: 700px) {
+  .robot {
+    width: min(var(--size), 72px);
+  }
+
+  .robot-x,
+  .robot-cat,
+  .robot-tin {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot,
+  .retro-grid {
+    animation: none;
+  }
+}
